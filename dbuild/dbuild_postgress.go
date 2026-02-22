@@ -8,6 +8,7 @@ import (
 	"errors"
 	"time"
 	"database/sql"
+	_ "github.com/lib/pq"
 )
 
 type PostgressBuilder struct {

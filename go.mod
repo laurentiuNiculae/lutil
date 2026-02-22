@@ -2,11 +2,14 @@ module github.com/laurentiuNiculae/lutil
 
 go 1.23.3
 
-require github.com/mattn/go-sqlite3 v1.14.34
+require (
+	github.com/go-mysql-org/go-mysql v1.13.0
+	github.com/lib/pq v1.11.2
+	github.com/mattn/go-sqlite3 v1.14.34
+)
 
 require (
 	filippo.io/edwards25519 v1.1.0 // indirect
-	github.com/go-mysql-org/go-mysql v1.13.0 // indirect
 	github.com/google/uuid v1.3.0 // indirect
 	github.com/klauspost/compress v1.17.8 // indirect
 	github.com/pingcap/errors v0.11.5-0.20250318082626-8f80e5cb09ec // indirect
