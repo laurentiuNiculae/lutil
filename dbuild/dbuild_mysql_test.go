@@ -40,6 +40,19 @@ func dropMysqlDB(t *testing.T, name string) {
 	admin.Exec(fmt.Sprintf("DROP DATABASE IF EXISTS `%s`", name))
 }
 
+func mysqlCurrentDB(t *testing.T, b interface{ Build() (*sql.DB, error) }) (db *sql.DB, name string) {
+	t.Helper()
+	var err error
+	db, err = b.Build()
+	if err != nil {
+		t.Fatalf("Build() failed: %v", err)
+	}
+	if err := db.QueryRow("SELECT DATABASE()").Scan(&name); err != nil {
+		t.Fatalf("failed to get current DB name: %v", err)
+	}
+	return db, name
+}
+
 // --- tests ---
 
 func TestMysqlLocalConnect(t *testing.T) {

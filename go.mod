@@ -1,4 +1,4 @@
-module luitil
+module github.com/laurentiuNiculae/lutil
 
 go 1.23.3
 
